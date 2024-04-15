@@ -7,6 +7,10 @@ SSW.Rules is a framework for managing content rules and guidelines aimed at enha
 - [Rules Content Repo](https://github.com/SSWConsulting/SSW.Rules.Content)
 - [Rules Engine (Gatsby) Repo](https://github.com/SSWConsulting/SSW.Rules)
 
+### Useful Tools:
+
+- [GitLens VSCode Extension](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
+
 ## Common Issues with Rules:
 
 ### Out of Memory Error
