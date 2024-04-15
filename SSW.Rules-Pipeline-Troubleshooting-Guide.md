@@ -1,6 +1,12 @@
 ## Overview
 SSW.Rules is a framework for managing content rules and guidelines aimed at enhancing workflow efficiency and ensuring consistent practices. This article outlines the common issues encountered with the SSW.Rules pipeline and provides a structured troubleshooting guide to identify and resolve these problems.
 
+### Important Links:
+
+- [Azure DevOps Rules Pipeline](https://dev.azure.com/ssw/SSW.Rules/_build)
+- [Rules Content Repo](https://github.com/SSWConsulting/SSW.Rules.Content)
+- [Rules Engine (Gatsby) Repo](https://github.com/SSWConsulting/SSW.Rules)
+
 ## Common Issues with Rules:
 
 ### Out of Memory Error
@@ -29,7 +35,7 @@ SSW.Rules is a framework for managing content rules and guidelines aimed at enha
 1. **Audit Content Repository:**
    - Look at the content repository to see what was merged around the time problems began.
      - Create a branch and deploy it to a staging environment to test whether the changes are causing the issues.
-     - **TIP:** Building a different branch locally can speed up the time. As the builds can be 50+ mins
+     - **TIP:** Building a different branch locally can speed up the time. As the builds can be 50+ mins. Use `yarn build` locally to do this
 
 1. **Iterative Testing:**
    - If a direct cause is not immediately evident, systematically revert or advance commits and test each state. (Do this on a branch)
@@ -38,6 +44,7 @@ SSW.Rules is a framework for managing content rules and guidelines aimed at enha
 1. **Check for Obvious Configuration Issues:**
    - **Frontmatter Validation:**
      - Ensure all required fields are present, correctly formatted, and free of special characters.
+     - Required Rules frontmatter fields: `type`, `title`, `guid`, `created` and `author`. 
    - **Rules Content Examination:**
      - Verify that all necessary information is present and correctly formatted, particularly checking for the proper use of the `:::` syntax.
    - **Category Content Validation:**
