@@ -6,7 +6,7 @@ SSW.Rules is a framework for managing content rules and guidelines aimed at enha
 - [Azure DevOps Rules Pipeline](https://dev.azure.com/ssw/SSW.Rules/_build)
 - [Rules Content Repo](https://github.com/SSWConsulting/SSW.Rules.Content)
 - [Rules Engine (Gatsby) Repo](https://github.com/SSWConsulting/SSW.Rules)
-- https://github.com/SSWConsulting/SSW.Rules/wiki/How-to-Test-on-Staging-with-a-New-Branch
+- [How to Test on Staging with a New Branch](https://github.com/SSWConsulting/SSW.Rules/wiki/How-to-Test-on-Staging-with-a-New-Branch)
 
 ### Useful Tools:
 
