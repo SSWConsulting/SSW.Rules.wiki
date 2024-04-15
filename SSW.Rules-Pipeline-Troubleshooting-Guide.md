@@ -44,7 +44,7 @@ SSW.Rules is a framework for managing content rules and guidelines aimed at enha
 1. **Check for Obvious Configuration Issues:**
    - **Frontmatter Validation:**
      - Ensure all required fields are present, correctly formatted, and free of special characters.
-     - Required Rules frontmatter fields: `type`, `title`, `guid`, `created` and `author`. 
+     - Required Rules frontmatter fields: `type`, `title`, `uri`, `guid`, `created` and `author`. 
    - **Rules Content Examination:**
      - Verify that all necessary information is present and correctly formatted, particularly checking for the proper use of the `:::` syntax.
    - **Category Content Validation:**
