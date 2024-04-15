@@ -67,6 +67,6 @@ SSW.Rules is a framework for managing content rules and guidelines aimed at enha
      - Ensure that all linked rules actually exist.
 
 1. Repeat this process of branching, fixing, building and testing until the build successfully builds again. 
-1. Create a PR with the fix, merge into main and let the PO know that the pipeline has been fixed. (Call them!) 
+1. Create a PR with the fix, merge into main and let the Product Owner know that the pipeline has been fixed. (Call them!) 
 
 Good Luck 🎉
