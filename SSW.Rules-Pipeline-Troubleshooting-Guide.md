@@ -32,13 +32,14 @@ SSW.Rules is a framework for managing content rules and guidelines aimed at enha
    - Record when the pipelines started to fail  
 
 1. **Review Recent Commits:**
-   - Inspect commits to the Rules repository, particularly those involving significant changes or updates to dependencies or configurations.
+   - Inspect commits to the Rules repository, particularly those involving significant changes or updates to dependencies or configurations. 
      - Anything that might touch code that is to do with the Gatsby plugins, graphql queries or the page generation templates.
      - If a problematic commit is identified, consider reverting it to stabalize the pipeline.
      
 1. **Audit Content Repository:**
    - Look at the content repository to see what was merged around the time problems began.
      - Create a branch and deploy it to a staging environment to test whether the changes are causing the issues.
+       See: https://github.com/SSWConsulting/SSW.Rules/wiki/How-to-Test-on-Staging-with-a-New-Branch
      - **TIP:** Building a different branch locally can speed up the time. As the builds can be 50+ mins. Use `yarn build` locally to do this
 
 1. **Iterative Testing:**
