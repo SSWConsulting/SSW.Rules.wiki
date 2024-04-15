@@ -16,6 +16,8 @@ SSW.Rules is a framework for managing content rules and guidelines aimed at enha
 [![Troubleshooting Guide for SSW.Rules](https://i.ytimg.com/vi/dNpc_HdC5t0/hqdefault.jpg)
 ](https://www.youtube.com/watch?v=dNpc_HdC5t0)
 
+**Video - Going through the below steps with Brook and Jack P**
+
 
 ## Common Issues with Rules:
 
