@@ -1,7 +1,7 @@
 Welcome to the SSW.Rules wiki!
 
 ## Vision
-Creating ~secret~ ingredients to quality software
+An easily editable collection of best practices
 
 ## Tech Stack
 - [Architecture Diagram](https://github.com/SSWConsulting/SSW.Rules/blob/main/_docs/Technologies-and-Architecture/SSW-Rule-V2-architecture-diagram.png)
