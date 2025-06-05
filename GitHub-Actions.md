@@ -2,6 +2,6 @@ This wiki documents the GitHub Actions used in this project. It includes workflo
 
 
 
-- **[build and deploy](GitHub-Action---Build-and-Deploy)**
+- **[Build and Deploy](GitHub-Action---Build-and-Deploy)**
 - **[Scheduled CodeAuditor Test](GitHub-Action---Scheduled-CodeAuditor-Test)**
-- **[Scheduled CodeAuditor Test](GitHub-Action---Scheduled-CodeAuditor-Test)**
+- **[Playwright Tests](GitHub-Action---Playwright-Tests)**
