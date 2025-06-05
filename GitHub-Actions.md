@@ -3,3 +3,5 @@ This wiki documents the GitHub Actions used in this project. It includes workflo
 
 
 - **[build and deploy](GitHub-Action---Build-and-Deploy)**
+- **[Scheduled CodeAuditor Test](GitHub-Action---Scheduled-CodeAuditor-Test)**
+- **[Scheduled CodeAuditor Test](GitHub-Action---Scheduled-CodeAuditor-Test)**
