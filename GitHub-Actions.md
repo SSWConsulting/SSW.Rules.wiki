@@ -2,5 +2,4 @@ This wiki documents the GitHub Actions used in this project. It includes workflo
 
 
 
-- **[Check Images](GitHub-Action---Check-Images)**
-- **[Check For Duplicate Image Names](GitHub-Action---Check-For-Duplicate-Image-Names)**
+- **[build and deploy](GitHub-Action---Check-Images)**
