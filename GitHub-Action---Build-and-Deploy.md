@@ -65,8 +65,6 @@ The deploy job picks up where the build left off:
     
 - Uploads everything to Azure Blob Storage using `azcopy`
     
-- Syncs and overwrites existing content with MD5 hash comparison for integrity
-    
 - The site ends up at the `/rules` path of the static web URL  
   
 ### ⚙️ Inputs
