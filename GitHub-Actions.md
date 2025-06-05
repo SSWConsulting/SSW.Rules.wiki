@@ -2,4 +2,4 @@ This wiki documents the GitHub Actions used in this project. It includes workflo
 
 
 
-- **[build and deploy](GitHub-Action---Check-Images)**
+- **[build and deploy](GitHub-Action---Build-and-Deploy)**
