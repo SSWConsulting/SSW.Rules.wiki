@@ -1,13 +1,13 @@
 This GitHub Action runs a basic set of Playwright tests against the [SSW Rules](https://www.ssw.com.au/rules/) site. It helps ensure the site is still serving expected content and structure — like history tracking and metadata for rule pages.
 
-### 🔁 When It Runs
+### When It Runs
 
 - On **pull requests to `main`**
     
 - When a **`release/*` branch is created**
     
   
-### 🧪 What It Tests
+### What It Tests
 
 There are currently two tests:
 
