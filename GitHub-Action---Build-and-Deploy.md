@@ -1,13 +1,50 @@
 ## build and deploy
 This GitHub Action builds and deploys the production version of SSW.Rules.  
+
+```mermaid
+flowchart TD
+    A[Trigger] --> B{Trigger Type}
+    B -->|Push to release/*| C1
+    B -->|Manual Trigger| C1
+
+    subgraph Build_Stage
+        C1[Generate Commit Data]
+        C2[Build Gatsby Site]
+        C3[Prepare Infrastructure]
+
+        C1 --> C2
+        C2 --> C3
+    end
+
+    subgraph Deploy_Stage
+        D1[Infra Deployment]
+        D2[Upload Site]
+        
+        C3 --> D1
+        D1 --> D2
+    end
+
+    D2 --> E[Site Available at /rules]
+
+    style A fill:#f9f,stroke:#333,stroke-width:1px
+    style B fill:#ccf,stroke:#333,stroke-width:1px
+    style C1 fill:#bbf,stroke:#333,stroke-width:1px
+    style C2 fill:#bbf,stroke:#333,stroke-width:1px
+    style C3 fill:#bbf,stroke:#333,stroke-width:1px
+    style D1 fill:#bfb,stroke:#333,stroke-width:1px
+    style D2 fill:#bfb,stroke:#333,stroke-width:1px
+    style E fill:#cfc,stroke:#333,stroke-width:1px
+
+```
+
   
-### 🔁 When It Runs
+### When It Runs
 
 - **On push** to any `release/*` branch — for automated production releases.
     
 - **Manually**, via the **"Run workflow"** button — useful for redeploying or toggling the `should_generate_commit_data` option (which controls whether rule history commit data gets regenerated).  
   
-### 🏗️ What It Does
+### What It Does
 
 This workflow uses two internal reusable templates:
 
@@ -16,7 +53,7 @@ This workflow uses two internal reusable templates:
 2. `template-deploy.yml`: Handles deployment to Azure
     
   
-## 🔨 Build Stage (via `template-build.yml`)
+## Build Stage (via `template-build.yml`)
 
 The build step does three main things:
 
@@ -46,7 +83,7 @@ These are stored temporarily as artifacts and used later during the Gatsby build
     
 - Uploads these templates as the `infra` artifact  
   
-## 🚚 Deploy Stage (via `template-deploy.yml`)
+## Deploy Stage (via `template-deploy.yml`)
 
 The deploy job picks up where the build left off:
 
@@ -67,7 +104,7 @@ The deploy job picks up where the build left off:
     
 - The site ends up at the `/rules` path of the static web URL  
   
-### ⚙️ Inputs
+### Inputs
 
 `should_generate_commit_data: true`
 
@@ -76,7 +113,7 @@ The deploy job picks up where the build left off:
 - Disabling this is useful when pushing a large content update where commit history isn't relevant.  
   
   
-### 🧠 Notes
+### Notes
 
 - **Concurrency**: The deploy job is configured with a concurrency group (`production-deploy`) and `cancel-in-progress: false`, which means only one deployment runs at a time. If a deployment is already in progress, new ones will **wait in a queue** rather than running in parallel.
     
