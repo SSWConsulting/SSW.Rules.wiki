@@ -59,6 +59,7 @@ SSW.Rules is a framework for managing content rules and guidelines aimed at enha
      - Ensure all required fields are present, correctly formatted, and free of special characters.
        - No `:` in `title` 
        - Spaces are correct. e.g. `title:Hello` is invalid. should be `title: Hello`
+     - Required Categories frontmatter fields: `type`, `title`, `uri`, `guid`, and `index`. 
      - Required Rules frontmatter fields: `type`, `title`, `uri`, `guid`, `created` and `author`. 
    - **Rules Content Examination:**
      - Verify that all necessary information is present and correctly formatted, particularly checking for the proper use of the `:::` syntax.
