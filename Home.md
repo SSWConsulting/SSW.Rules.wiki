@@ -1,7 +1,7 @@
 Welcome to the SSW.Rules wiki!
 
 ## Vision
-SSW Rules is a collection bBest Practices for Better Software & Better Teams.
+SSW Rules is a collection Best Practices for Better Software & Better Teams.
 It's an open source project, so everybody could edit or create a new rule and share it to the world.
 
 ## Tech Stack
