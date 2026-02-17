@@ -1,122 +1,152 @@
 ## build and deploy
-This GitHub Action builds and deploys the production version of SSW.Rules.  
+This GitHub Action builds and deploys the SSW.Rules application as a Docker container to Azure Web App.  
 
 ```mermaid
 flowchart TD
     A[Trigger] --> B{Trigger Type}
-    B -->|Push to release/*| C1
-    B -->|Manual Trigger| C1
+    B -->|Push to main| C
+    B -->|Manual dispatch| C
 
-    subgraph Build_Stage
-        C1[Generate Commit Data]
-        C2[Build Gatsby Site]
-        C3[Prepare Infrastructure]
+    C[Start pipeline] --> D[Deploy Infrastructure]
+    D --> E[Build and Push Container Image]
+    E --> F[Deploy to Azure Web App]
 
-        C1 --> C2
-        C2 --> C3
-    end
+    F --> G{Production?}
+    G -->|Yes| H[Deploy to Slot]
+    H --> I[Swap Slots]
+    I --> J[Verify Deployment]
+    G -->|No| J[Verify Deployment]
 
-    subgraph Deploy_Stage
-        D1[Infra Deployment]
-        D2[Upload Site]
-        
-        C3 --> D1
-        D1 --> D2
-    end
+    J --> K{Production?}
+    K -->|Yes| L[Crawl Sitemap]
+    K -->|No| M[Done]
 
-    D2 --> E[Site Available at /rules]
+    L --> M[Done]
 
     style A fill:#f9f,stroke:#333,stroke-width:1px
     style B fill:#ccf,stroke:#333,stroke-width:1px
-    style C1 fill:#bbf,stroke:#333,stroke-width:1px
-    style C2 fill:#bbf,stroke:#333,stroke-width:1px
-    style C3 fill:#bbf,stroke:#333,stroke-width:1px
-    style D1 fill:#bfb,stroke:#333,stroke-width:1px
-    style D2 fill:#bfb,stroke:#333,stroke-width:1px
-    style E fill:#cfc,stroke:#333,stroke-width:1px
+    style D fill:#bbf,stroke:#333,stroke-width:1px
+    style E fill:#bbf,stroke:#333,stroke-width:1px
+    style F fill:#bfb,stroke:#333,stroke-width:1px
+    style J fill:#cfc,stroke:#333,stroke-width:1px
+    style L fill:#ffd,stroke:#333,stroke-width:1px
+    style M fill:#cfc,stroke:#333,stroke-width:1px
+
 
 ```
 
   
 ### When It Runs
 
-- **On push** to any `release/*` branch — for automated production releases.
-    
-- **Manually**, via the **"Run workflow"** button — useful for redeploying or toggling the `should_generate_commit_data` option (which controls whether rule history commit data gets regenerated).  
-  
+This workflow runs in two ways:
+
+- **On push to `main`**
+  - Automatically deploys to the default environment (**staging**).
+
+- **Manually** via the **Run workflow** button
+  - You can choose the target environment (**staging** or **production**).
+  - You can optionally set the Tina content branch and a source branch name.
+
+---
+
 ### What It Does
 
-This workflow uses two internal reusable templates:
+The pipeline has three main stages:
 
-1. `template-build.yml`: Handles build logic
-    
-2. `template-deploy.yml`: Handles deployment to Azure
-    
-  
-## Build Stage (via `template-build.yml`)
+1. **Deploy Infrastructure**
+2. **Build and Push Container Image**
+3. **Deploy to Azure Web App**
 
-The build step does three main things:
+---
 
-### 1. **Generate Commit Data**
+## 1) Deploy Infrastructure
 
-If enabled, this step pulls commit history from the `SSW.Rules.Content` repo and generates:
+This stage ensures Azure resources exist and are up to date.
 
-- `history.json`: A snapshot of rule change history
-    
-- `commits.json`: Author-level commit stats
-    
+It:
+- Logs into Azure
+- Deploys or updates required infrastructure
+- Outputs values needed by later stages (ACR name, app service name, resource group, host name)
 
-These are stored temporarily as artifacts and used later during the Gatsby build.
+---
 
-### 2. **Build the Gatsby Site**
+## 2) Build and Push Container Image
 
-- Runs the build using the correct env variables and secrets
-    
-- Uses caching for Gatsby `.cache` and `public/` directories to speed things up
-    
-- Outputs the built site as an artifact named `build`
-    
+This stage builds the application as a Docker image and pushes it to Azure Container Registry (ACR).
 
-### 3. **Prepare Infrastructure**
+It:
+- Checks out the source repository
+- Pulls content from the content repository
+- Generates required mapping files
+- Builds the application inside Docker
+- Pushes the container image to ACR
 
-- Compiles Bicep templates to ARM (for Azure deployments)
-    
-- Uploads these templates as the `infra` artifact  
-  
-## Deploy Stage (via `template-deploy.yml`)
+Notes:
+- Docker cache is disabled, so the image is built from scratch each time (fresh build).
+- The image is tagged based on the target environment.
 
-The deploy job picks up where the build left off:
+---
 
-### 1. **Infra Deployment**
+## 3) Deploy to Azure Web App
 
-- Logs into Azure using credentials from secrets
-    
-- Deploys ARM templates via Azure CLI (Bicep)
-    
-- Extracts the resulting Azure **Storage Account name** and **Static Website URL** as outputs
-    
+This stage deploys the built container image to Azure Web App.
 
-### 2. **Upload the Site**
+It:
+- Logs into Azure
+- Sets application settings (Auth0, API keys, build metadata, etc.)
+- Deploys the container image to the web app
 
-- Downloads the built site from artifacts
-    
-- Uploads everything to Azure Blob Storage using `azcopy`
-    
-- The site ends up at the `/rules` path of the static web URL  
-  
-### Inputs
+---
 
-`should_generate_commit_data: true`
+## Production vs Staging
 
-- Default is `true`, but can be toggled manually.
-    
-- Disabling this is useful when pushing a large content update where commit history isn't relevant.  
-  
-  
-### Notes
+### Staging
 
-- **Concurrency**: The deploy job is configured with a concurrency group (`production-deploy`) and `cancel-in-progress: false`, which means only one deployment runs at a time. If a deployment is already in progress, new ones will **wait in a queue** rather than running in parallel.
-    
-- **Artifacts**: Temporary files like commit data, the Gatsby build output, and infrastructure templates are passed between jobs using GitHub Actions artifacts.
-    
-- **Build performance**: The workflow uses caching for `.cache` and `public/` to speed up Gatsby builds and avoid unnecessary rebuilds.  
+- Deploys directly to the staging web app
+- No slot swap is used
+
+### Production (Slot Deployment)
+
+Production uses a safe slot-based rollout:
+
+1. Deploy the container to a **pre-production slot**
+2. Verify the deployment
+3. Swap the slot into **production**
+
+This helps provide:
+- Minimal / no downtime
+- Safer releases
+- Easier rollback (swap back if needed)
+
+---
+
+## Post-Deployment (Production Only)
+
+If deploying to **production**, the workflow runs a sitemap crawl after deployment to keep the site index up to date.
+
+This step does not run for staging.
+
+---
+
+## Concurrency
+
+Deployments are grouped by **branch + environment**.
+
+If a new run starts for the same branch and environment:
+- The in-progress run is cancelled
+- Only the latest run continues
+
+This prevents overlapping deployments.
+
+---
+
+## Build Metadata
+
+During deployment, the app is updated with build information such as:
+- Build timestamp
+- Build date
+- Commit hash
+- Version number
+- Deployment URL
+
+This improves traceability and makes it easier to confirm what version is running.
